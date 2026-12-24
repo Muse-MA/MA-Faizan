@@ -27,16 +27,23 @@
     const size = Number(response.headers.get('content-length'));
     if (!response.body || !size || size > 30000000) return new Uint8Array(await response.arrayBuffer());
     const input = response.body.getReader();
-    const data = new Uint8Array(size);
+    // The CDN may gzip the response. Content-Length is the wire size, while
+    // the reader yields decoded bytes. Use the header for progress only.
+    const parts = [];
     let offset = 0;
     while (true) {
       const {done, value} = await input.read();
       if (done) break;
-      data.set(value, offset);
+      parts.push(value);
       offset += value.length;
-      meter.value = 94 * offset / size;
+      meter.value = Math.min(94, 94 * offset / size);
     }
-    if (offset !== size) throw new Error('Incomplete response');
+    const data = new Uint8Array(offset);
+    offset = 0;
+    for (const part of parts) {
+      data.set(part,offset);
+      offset += part.length;
+    }
     return data;
   }
   async function openProject() {

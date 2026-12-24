@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f9f7f0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' blob: data:; font-src blob: data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Private preview</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}html,body{margin:0}body{min-height:100vh; min-height:100svh;display:grid;place-items:center;padding:36px 22px;background:#f9f7f0;color:#182e28;font-family:system-ui,sans-serif;text-align:center}
+main{max-width:27rem;margin-bottom:6vh}svg{width:88px;height:auto;color:#a47221}h1{font:normal clamp(2.1rem,7vw,3.1rem)/1.12 Georgia,serif;letter-spacing:-.035em;margin:20px 0 14px}p{font-size:1rem;line-height:1.55;color:#46574f;max-width:33ch;margin:auto}
+button{margin-top:24px;background:#182e28;color:white;border:none;border-radius:35px;min-height:48px;font:600 1rem system-ui;padding:12px 24px;cursor:pointer}
+progress{margin-top:24px;width:165px;height:6px;accent-color:#a47221;overflow:hidden;border:0;border-radius:6px}progress::-webkit-progress-bar{background:#e3ded3}progress::-webkit-progress-value{background:#a47221;border-radius:6px}
+</style>
+<script defer src="./open.js"></script>
+</head>
+<body>
+<main aria-live="polite">
+<svg viewBox="0 0 100 110" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+<path d="M9 102V55Q9 26 50 5Q91 26 91 55V102M16 102V55Q16 31 50 13Q84 31 84 55V102M3 102H97"/>
+<g stroke="#182e28" stroke-width="2.6"><rect x="35" y="57" height="24" width="30" rx="5"/><path d="M41 57V50a9 9 0 0 1 18 0V57M50 66v6" stroke-linecap="round"/></g>
+</svg>
+<h1>Private preview</h1>
+<p>Open the full link you received to view this project.</p>
+<progress hidden max="100" aria-label="Opening project"></progress>
+<button hidden type="button">Try again</button>
+<noscript><p>Enable JavaScript to open your link.</p></noscript>
+</main>
+</body>
+</html>

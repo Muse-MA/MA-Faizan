@@ -1,0 +1,8 @@
+# Deploy only the explicitly listed files. Keep source and access keys elsewhere.
+*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/open.js
+!/a.bin
+!/b.bin
